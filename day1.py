@@ -17,7 +17,6 @@ def part2():
     values = Counter(data)
 
     s = sorted(values.items(), key=itemgetter(1), reverse=False)
-    print(s[:3])
     print(f"Part 2: {prod(getitem(x, 0) for x in s[:3])}")
 
 if __name__ == "__main__":
