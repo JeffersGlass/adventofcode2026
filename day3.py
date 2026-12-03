@@ -1,4 +1,4 @@
-def is_square_at(lines: list[list[str]], row: int, col: int, length: int) -> bool:
+def is_aligned_square_are(lines: list[list[str]], row: int, col: int, length: int) -> bool:
     assert length >= 1
     return \
         lines[row][col] and \
@@ -16,7 +16,7 @@ def part1():
         for col in range(len(lines[0])-1):
             max_square_size = len(lines) - max(row, col) - 1
             for length in range(max_square_size, 0, -1):
-                if is_square_at(lines, row, col, length):
+                if is_aligned_square_are(lines, row, col, length):
                     count += 1
 
     print(f"Part 1 {count=}")
