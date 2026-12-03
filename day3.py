@@ -7,7 +7,6 @@ def is_aligned_square_at(lines: list[list[str]], row: int, col: int, length: int
         lines[row+length][col+length]
 
 def is_rotated_square_at(lines: list[list[str]], row: int, col: int, row_delta: int, col_delta: int) -> bool:
-    #print(f"Examining square starting at {row=} {col=} with delta ({row_delta},{col_delta})")
     if not lines[row][col]: return False
     coords = [
         (row, col), 
@@ -21,18 +20,14 @@ def is_rotated_square_at(lines: list[list[str]], row: int, col: int, row_delta: 
 
     for coord in coords:
         if coord[0] < 0 or coord[0] >= num_rows: 
-            #print(f"\tCorner at {coord[0]},{coord[1]} is OOB (row)")
             return False
         if coord[1] < 0 or coord[1] >= num_cols: 
-            #print(f"\tCorner at {coord[0]},{coord[1]} is OOB (col)")
             return False
-        #print(f"\tCorner at {coord[0]},{coord[1]} is {'#' if lines[coord[0]][coord[1]] else '.'}")
 
         
     result = all(lines[coord[0]][coord[1]] for coord in coords)
 
     if result:
-        #print(f"\tYESSSS Square at {coords}")
         return set(coords)
     return False
 
@@ -61,12 +56,10 @@ def part2():
     for row in range(len(lines)-1):
         for col in range(len(lines[0])-1):
             if not lines[row][col]:
-                #print(f"{row=},{col=} is empty")
                 continue
             for row_delta in range(0, len(lines) - row + 1):
                 for col_delta in range(-col, len(lines[0]) - col + 1):
                     if (row_delta, col_delta) == (0, 0): 
-                        #print(f"{row},{col} Delta is 0,0, continuing")
                         continue
                     if res := is_rotated_square_at(lines, row, col, row_delta, col_delta):
                         duplicate = any(res == elem for elem in squares)
