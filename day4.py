@@ -1,5 +1,5 @@
+from collections import deque
 from itertools import cycle
-from operator import ge
 
 def literal_inst_suffices_for_barcode(inst: str, barcode: str):
     inst_cycle = cycle(inst)
@@ -52,8 +52,36 @@ def part1():
     print(f"{total_instructions=}")
 
 def part2():
-    ...
+    with open("day4_data.txt", "r") as f:
+        barcode = "".join(line.strip() for line in f.readlines())
+
+    inst = ""
+    done = False
+
+    for char in barcode:
+        inst += char
+        print(f"{len(inst)=}")
+        possible_masks = deque([inst])
+
+        ## TODO The order of managing this deque is wrong, need to prioritize shortest things first
+
+        while possible_masks:
+            print(f"\t{len(possible_masks)=}")
+            option = possible_masks.popleft()
+            print(f"\t{option=}")
+            if literal_inst_suffices_for_barcode(option, barcode):
+                if "?" in option:
+                    for replacement in "roygvb":
+                        before, _, after = option.partition("?")
+                        possible_masks.append(before + replacement + after)
+                else:
+                    done = True
+                    print(f"{len(option)=} {option}")
+                    break
+
+        if done: break
+
 
 if __name__ == "__main__":
-    part1()
+    #part1()
     part2()
