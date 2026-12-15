@@ -99,31 +99,18 @@ def part1():
     with open("day5_data.txt", "r") as f:
         btns = [btn.strip("[]") for btn in f.readline().strip().split(" ")]
 
-    #btns = ["9", "oct", "9"]
-    #m = Microwave(btns)
-    # for button in m.buttons:
-    #     m.register = button.press(m.register)
-    #     print(m.register)
-    #return
-
     m = Microwave(btns)
     results: set[int] = set()
 
-
     for num in range(1, 3+1):
         for combo in product(m.buttons, repeat=num):
-            #print(' '.join(repr(c) for c in combo), end = " = ")
             m.register = "0"
             for member in range(0, num):
                 m.register = combo[member].press(m.register)
 
-            #print(int(m.register))
             results.add(int(m.register))
 
-    #for s in sorted(results):
-        #print(s)
     print(f"{sum(results)=}")
-
     
 
 def part2():
