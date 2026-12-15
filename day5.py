@@ -110,12 +110,33 @@ def part1():
 
             results.add(int(m.register))
 
-    print(f"{sum(results)=}")
+    print(f"Part 1 {sum(results)=}")
     
 
 def part2():
     with open("day5_data.txt", "r") as f:
-        ...
+        btns = [btn.strip("[]") for btn in f.readline().strip().split(" ")]
+        
+    m = Microwave(btns)
+    results: set[str] = {"0"}
+
+    while True:
+        print(f"\n{len(results)=}")
+        #breakpoint()
+        next_results: set[str] = set()
+        for res in results:
+            for button in m.buttons:
+                if (new := button.press(res)) not in results and len(new) <= 4:
+                    #print(f"Found a new number! {m.register} {button} => {res}")
+                    next_results.add(new)
+                else:
+                    ...#print(f"Duplicate           {m.register} {button} => {res}")
+        if next_results:
+            results.update(next_results)
+        else:
+            break
+
+    print(f"Part 2 {sum(int(r) for r in results)=}")
 
 
 if __name__ == "__main__":
