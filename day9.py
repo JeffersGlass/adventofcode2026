@@ -26,6 +26,7 @@ def part1():
     num_lines = len(grid)
     width_chars= len(grid[0])
 
+    #TODO something is not right with how we're deciding to fill things in.Perhaps in the is_blocked logic?
     any_new = True
     new_grid = deepcopy(grid)
     while any_new:
