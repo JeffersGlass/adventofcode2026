@@ -121,16 +121,11 @@ def part2():
     results: set[str] = {"0"}
 
     while True:
-        print(f"\n{len(results)=}")
-        #breakpoint()
         next_results: set[str] = set()
         for res in results:
             for button in m.buttons:
                 if (new := button.press(res)) not in results and len(new) <= 4:
-                    #print(f"Found a new number! {m.register} {button} => {res}")
                     next_results.add(new)
-                else:
-                    ...#print(f"Duplicate           {m.register} {button} => {res}")
         if next_results:
             results.update(next_results)
         else:
