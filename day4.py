@@ -1,12 +1,23 @@
 from collections import deque
 from itertools import cycle
+from heapq import heappush, heappop
 
 def literal_inst_suffices_for_barcode(inst: str, barcode: str):
+    def debug16(str):
+        return
+        if len(inst) == 16: print(str)
+
+    #debug16(f"{inst=}\n{len(inst)=}\n{barcode=}")
     inst_cycle = cycle(inst)
-    for char in barcode:
+    for i, char in enumerate(barcode):
         inst_value = next(inst_cycle)
-        if char == "?": continue
+        if char == "?" or inst_value == "?": 
+            ...#debug16(f"{i:< 3} {char=}   {inst_value=}, skipping")
+            continue
+        else:
+            ...#debug16(f"{i:< 3} {char=}   {inst_value=}")
         if not char == inst_value:
+            ...#debug16(f"\t{char=} != {inst_value}, returning false")
             return False
     return True
 
@@ -61,27 +72,40 @@ def part2():
     for char in barcode:
         inst += char
         print(f"{len(inst)=}")
-        possible_masks = deque([inst])
+        possible_masks = []
+        heappush(possible_masks, (inst.count("?"), inst))
 
         ## TODO The order of managing this deque is wrong, need to prioritize shortest things first
 
         while possible_masks:
-            print(f"\t{len(possible_masks)=}")
-            option = possible_masks.popleft()
-            print(f"\t{option=}")
+            ...#print(f"\t{len(possible_masks)=}")
+            option: str = heappop(possible_masks)[1]
+            ...#print(f"\t{option=}")
             if literal_inst_suffices_for_barcode(option, barcode):
+                # Once we're here, we know we have an inst like "rro??v?bsr" that potentially matches
+                # all the literals, but may not have a valid wildcard match on the ??. Now we need to find
+                # if there's any possible options for wildcards that do work
+
                 if "?" in option:
                     for replacement in "roygvb":
+                        # Replace the first '?' with each of the possible replacement options,
+                        # and add them to the heap. We want to prioritize looking at options that 
+                        # fewest '?' left in them, since they're the furthest along
                         before, _, after = option.partition("?")
-                        possible_masks.append(before + replacement + after)
+                        new_inst = before + replacement + after
+                        ...#print(f"adding {new_inst=} to heap")
+                        heappush(possible_masks, (inst.count("?"), new_inst))
                 else:
+                    # Once we find an option that does work and has no '?', we're done!
                     done = True
-                    print(f"{len(option)=} {option}")
+                    ...#print(f"DONE {len(option)=} {option}")
                     break
-
+            else:
+                ...#print(f"{option=} not valid")
+        
         if done: break
 
 
 if __name__ == "__main__":
-    #part1()
+    part1()
     part2()
