@@ -1,0 +1,49 @@
+from typing import Callable
+import re
+
+def part1():
+    coords_rules = {}
+
+    def parse_line(line: str) -> tuple[str, Callable]:
+        match line:
+            case _ if m:= re.match(r"(?P<name>[A-Z]+) is at (?P<coords>\d+,\d+)", line):
+                return m.group("name"), lambda: tuple(int(d) for d in m.group("coords").split(","))
+            case _ if m:= re.match(r"(?P<name>[A-Z]+) is (?P<delta>[+-]?\d+,[+-]\d+) from (?P<other>[A-Z]+)", line):
+                def inner_a():
+                    other = coords_rules[m.group("other")]()
+                    delta = tuple(int(d) for d in m.group("delta").split(","))
+                    return (other[0] + delta[0], other[1] + delta[1])
+                return m.group("name"), inner_a
+            case _ if m:= re.match(r"(?P<name>[A-Z]+) is between (?P<other_a>[A-Z]+) and (?P<other_b>[A-Z]+)", line):
+                def inner_b():
+                    other_a = coords_rules[m.group("other_a")]()
+                    other_b = coords_rules[m.group("other_b")]()
+                    return (
+                        int((other_a[0] + other_b[0])/2),
+                        int((other_a[1] + other_b[1])/2)
+                    )
+                return m.group("name"), inner_b
+            case _:
+                raise ValueError(f"Line {line} did not match any rules")
+
+    with open("day7_data.txt", "r") as f:
+        lines = f.readlines()
+
+
+    for line in lines:
+        name, rule = parse_line(line)
+        coords_rules[name] = rule
+
+    result = coords_rules['SHOVEL']()
+    print(f"SHOVEL: {','.join(str(r) for r in result)}")
+
+
+    
+
+def part2():
+    with open("day7_data.txt", "r") as f:
+        ...
+
+if __name__ == "__main__":
+    part1()
+    part2()
