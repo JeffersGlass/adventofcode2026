@@ -54,24 +54,19 @@ def part1():
             # Move a new location to explore into visited
             (l, c), dist = possible_locations.popitem()
             visited_locations[(l, c)] = dist
-            ...#print(f"Examining location {l,c} with distance {dist}")
 
             unblocked_neighbors = [(_n, dist+1) for _n in neighbors(l, c) if not is_blocked(_n[0], _n[1], map)]
             for _n in unblocked_neighbors:
                 if not any(visited == _n[0] for visited in visited_locations):
-                    ...#print(f"Want to examine location {_n[0]}")
                     possible_locations[_n[0]] = _n[1]
-                else:
-                    ...#print(f"Have already visited {_n[0]}")
             if _to in possible_locations:
                 return possible_locations[_to]
 
-            ...#print_map(map, visited_locations)
-            ...#print(f"{possible_locations=}")
 
         return -1
             
 
+    # Uncomment to print a map of each distance-finding step in each region
     # for r, reg in enumerate(regions):
     #     print(f"Region {r}")
     #     robots = get_locations_of("@", reg)
