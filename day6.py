@@ -1,5 +1,6 @@
 from itertools import count
 import re
+from typing import Iterable, Sequence
 
 def part1():
     lights: dict[int, tuple[int, ...]] = {}
@@ -51,7 +52,7 @@ def part1():
     print(f"Part 1 - Center: {max(cardinality, key=lambda k: cardinality[k])}")
 
 
-def part2():
+def part2():     
     lights: dict[int, tuple[int, ...]] = {}
     with open("day6_data.txt", "r") as f:
         for line in f.readlines():
@@ -76,7 +77,6 @@ def part2():
             existing_members = set(lights[member])
             existing_members.add(id)
             lights[member] = tuple(existing_members)
-
 
     #TODO
     ## Pick an arbitrary corner as top left
